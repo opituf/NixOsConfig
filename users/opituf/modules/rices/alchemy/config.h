@@ -98,7 +98,7 @@ static const Key keys[] = {
 
 	/* Дополнительные удобные бинды */
 	{ 0,                            XK_Print,                 spawn, SHCMD("scrot -s") },
-        { MODKEY|ShftMask,              XK_s,                     spawn, SHCMD("scrot -s - | xclip -selection clipboard -t image/png") },
+        { MODKEY|ShiftMask,             XK_s,                     spawn, SHCMD("scrot -s - | xclip -selection clipboard -t image/png") },
         { 0,                            XF86XK_AudioRaiseVolume,  spawn, SHCMD("wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%+; pkill -RTMIN+10 dwmblocks") },
 	{ 0, 	                        XF86XK_AudioLowerVolume,  spawn, SHCMD("wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%-; pkill -RTMIN+10 dwmblocks") },
 	{ 0, 	                        XF86XK_AudioMute,         spawn, SHCMD("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; pkill -RTMIN+10 dwmblocks") },

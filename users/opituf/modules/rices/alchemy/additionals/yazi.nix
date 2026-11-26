@@ -1,7 +1,7 @@
 {
   programs.yazi = {
     enable = true;
-    enableZshIntegration = true;  # or fish/bash if you use those
+    enableZshIntegration = true;
 
     settings = {
       mgr = {
@@ -14,13 +14,18 @@
         show_hidden = false;
         show_symlink = true;
       };
+
       preview = {
         tab_size = 2;
         max_width = 1000;
         max_height = 1000;
         image_delay = 30;
       };
+
       opener = {
+        terminal = [
+          { run = ''kitty --working-directory="%s"''; orphan = true; desc = "kitty";}
+        ];
         edit = [
           { run = ''nano "%s"''; block = true; desc = "nano"; }
         ];
@@ -43,21 +48,33 @@
           { run = ''zathura %s''; orphan = true; desc = "zathura"; for = "unix"; }
         ];
       };
+
       open = {
         rules = [
-          { mime = "text/*"; use = [ "edit" "reveal" ]; }
-          { mime = "image/*"; use = [ "image" "reveal" ]; }
-          { mime = "video/*"; use = [ "play" "reveal" ]; }
-          { mime = "audio/*"; use = [ "play" "reveal" ]; }
-          { mime = "application/pdf"; use = [ "pdf" "reveal" ]; }
-          { url  = "*.pdf"; use = [ "pdf" "reveal" ]; }
-          { mime = "application/zip"; use = [ "extract" "reveal" ]; }
+          { url  = "*/";                use = [ "terminal" ]; }
+          { mime = "text/*";            use = [ "edit" "reveal" ]; }
+          { mime = "image/*";           use = [ "image" "reveal" ]; }
+          { mime = "video/*";           use = [ "play" "reveal" ]; }
+          { mime = "audio/*";           use = [ "play" "reveal" ]; }
+          { mime = "application/pdf";   use = [ "pdf" "reveal" ]; }
+          { url  = "*.pdf";             use = [ "pdf" "reveal" ]; }
+          { mime = "application/zip";   use = [ "extract" "reveal" ]; }
           { mime = "application/x-tar"; use = [ "extract" "reveal" ]; }
-          { mime = "inode/directory"; use = [ "open" "reveal" ]; }
-          { url = "*/"; use = [ "edit" "reveal" ]; }
-          { url = "*"; use = [ "edit" "reveal" ]; }
+          { mime = "inode/directory";   use = [ "open" "reveal" ]; }
+          { url = "*/";                 use = [ "edit" "reveal" ]; }
+          { url = "*";                  use = [ "edit" "reveal" ]; }
         ];
       };
+    };
+
+    keymap = {
+      mgr.prepend_keymap = [
+        {
+        on = [ "c" "i" ];
+        run = ''shell --confirm 'cat "$@" | xclip -selection clipboard' '';
+        desc = "Copy file content to clipboard";
+        }
+      ];
     };
 
     theme = {
@@ -135,32 +152,15 @@
       };
       filetype = {
         rules = [
-          # Images
           { mime = "image/*"; fg = "#E2E4ED"; }
-          # Videos
           { mime = "video/*"; fg = "#999EB2"; }
           { mime = "audio/*"; fg = "#999EB2"; }
-          # Archives
           { mime = "application/{zip,rar,7z*,tar,gzip,xz}"; fg = "#D3D5DE"; }
-          # Documents
           { mime = "application/{pdf,doc,rtf}"; fg = "#7C829D"; }
-          # Empty files
           { mime = "inode/empty"; fg = "#575861"; }
-          # Special files
           { url = "*"; is = "orphan"; bg = "#999EB2"; }
           { url = "*"; is = "exec"; fg = "#626983"; }
-          # Directories
           { url = "*/"; fg = "#7C829D"; }
-        ];
-      };
-
-      keymap = {
-        mgr.prepend_keymap = [
-          {
-            on = [ "c" "i" ];          # or whatever chord you like (c + i = “copy inside”)
-            run = ''shell --confirm 'cat "$@" | xclip -selection clipboard' '';
-            desc = "Copy file content to clipboard (xclip)";
-          }
         ];
       };
 

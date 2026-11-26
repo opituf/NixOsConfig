@@ -23,4 +23,5 @@
       intel-vaapi-driver
     ];
   };
+  programs.steam.enable = true;
 }
